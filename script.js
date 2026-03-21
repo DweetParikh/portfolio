@@ -1,16 +1,9 @@
-/* =============================================
-   DWEET PARIKH — PORTFOLIO JS
-   Scroll reveals, nav scroll effect, mobile menu
-   ============================================= */
-
-// ---- Scroll reveal via IntersectionObserver ----
 const revealEls = document.querySelectorAll(
   '.about-grid, .skill-category, .project-card, .contact-inner, .about-stats, .section-title'
 );
 
 revealEls.forEach((el, i) => {
   el.classList.add('reveal');
-  // Stagger cards
   if (el.classList.contains('project-card') || el.classList.contains('skill-category')) {
     el.style.transitionDelay = `${(i % 4) * 0.1}s`;
   }
@@ -29,8 +22,6 @@ const observer = new IntersectionObserver(
 
 revealEls.forEach((el) => observer.observe(el));
 
-
-// ---- Nav scroll effect ----
 const nav = document.getElementById('nav');
 let lastScroll = 0;
 
@@ -43,7 +34,6 @@ window.addEventListener('scroll', () => {
     nav.style.padding = '1.25rem 4rem';
   }
 
-  // Hide/show nav on scroll direction
   if (currentScroll > lastScroll && currentScroll > 300) {
     nav.style.transform = 'translateY(-100%)';
   } else {
@@ -52,8 +42,6 @@ window.addEventListener('scroll', () => {
   lastScroll = currentScroll;
 }, { passive: true });
 
-
-// ---- Active nav link highlight ----
 const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('.nav-links a');
 
@@ -75,8 +63,6 @@ const sectionObserver = new IntersectionObserver(
 
 sections.forEach((section) => sectionObserver.observe(section));
 
-
-// ---- Smooth cursor dot (desktop only) ----
 if (window.innerWidth > 768) {
   const cursor = document.createElement('div');
   cursor.style.cssText = `
@@ -119,7 +105,6 @@ if (window.innerWidth > 768) {
     }, 80);
   });
 
-  // Scale up on interactive elements
   const interactives = document.querySelectorAll('a, button');
   interactives.forEach((el) => {
     el.addEventListener('mouseenter', () => {
@@ -133,8 +118,6 @@ if (window.innerWidth > 768) {
   });
 }
 
-
-// ---- Typed tagline animation in hero ----
 const bio = document.querySelector('.hero-bio');
 if (bio) {
   const originalText = bio.textContent;
@@ -149,12 +132,9 @@ if (bio) {
     }
   }
 
-  // Start typing after hero name animation finishes
   setTimeout(typeChar, 1100);
 }
 
-
-// ---- Year in footer ----
 const yearEl = document.querySelector('.footer-copy');
 if (yearEl) {
   yearEl.textContent = yearEl.textContent.replace('2025', new Date().getFullYear());

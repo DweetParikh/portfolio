@@ -1,8 +1,3 @@
-/* =============================================
-   DWEET PARIKH — PORTFOLIO
-   Dark minimal terminal aesthetic
-   ============================================= */
-
 :root {
   --bg: #080808;
   --bg-2: #0f0f0f;
@@ -10,7 +5,7 @@
   --text: #e8e8e2;
   --text-muted: #6b6b65;
   --text-dim: #3a3a36;
-  --accent: #c8f542;       /* sharp lime-green — blockchain terminal nod */
+  --accent: #c8f542;     
   --accent-dim: #9bbf2e;
   --border: rgba(255,255,255,0.07);
   --font-display: 'Syne', sans-serif;
@@ -32,7 +27,6 @@ body {
   line-height: 1.6;
 }
 
-/* NOISE OVERLAY */
 .noise {
   position: fixed;
   inset: 0;
