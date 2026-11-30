@@ -1,0 +1,486 @@
+// Every string, link, list, snippet and media item on the site lives here.
+
+export type Marker = "yellow" | "mint" | "orange" | "blue" | "pink" | "coral";
+
+export type Link = { label: string; href: string };
+
+/** Logos shown in the hover pop, keyed by tag name. */
+export const techLogos: Record<string, string> = {
+  Rust: "/tech/rust.png",
+  Anchor: "/tech/anchor.png",
+  TypeScript: "/tech/typescript.png",
+  Solana: "/tech/solana.png",
+  React: "/tech/react.png",
+  "Next.js": "/tech/next.png",
+  "Node.js": "/tech/node.png",
+  Bun: "/tech/bun.png",
+  WebRTC: "/tech/webrtc.png",
+  SQL: "/tech/sql.png",
+};
+
+/* ---------- Media (spec §7.5) ---------- */
+
+type MediaBase = {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  caption: string;
+  alt: string;
+};
+
+export type Media = MediaBase &
+  ({ type: "image" } | { type: "video"; poster: string });
+
+/** Position of one photo in a pile (spec §7.7). */
+export type PilePlacement = {
+  w: number;
+  sx: number;
+  sy: number;
+  sr: number;
+  x: number;
+  y: number;
+  r: number;
+  tape: Marker;
+  label?: string;
+  /** Portrait clips are cropped to 16:9 inside the pile. */
+  cropWide?: boolean;
+};
+
+export type PileItem = Media & { pile: PilePlacement };
+
+const vfx: PileItem[] = [
+  {
+    id: "lokt",
+    type: "video",
+    src: "/media/vfx/lokt.mp4",
+    poster: "/media/vfx/lokt-poster.jpg",
+    width: 720,
+    height: 720,
+    caption: "LOKT — wear it, track it",
+    alt: "LOKT product animation: a purple wearable crypto device spinning in 3D",
+    pile: { w: 170, sx: -5, sy: 2, sr: -4, x: -108, y: 16, r: -14, tape: "yellow", label: "LOKT ▶" },
+  },
+  {
+    id: "lokt-lavender",
+    type: "image",
+    src: "/media/vfx/lokt-lavender.jpg",
+    width: 720,
+    height: 720,
+    caption: "LOKT render · lavender",
+    alt: "3D render of the LOKT device in lavender",
+    pile: { w: 145, sx: 10, sy: -4, sr: 5, x: -54, y: 4, r: -7, tape: "pink" },
+  },
+  {
+    id: "lokt-graphite",
+    type: "image",
+    src: "/media/vfx/lokt-graphite.jpg",
+    width: 400,
+    height: 400,
+    caption: "LOKT render · graphite",
+    alt: "3D render of the LOKT device in graphite",
+    pile: { w: 130, sx: -12, sy: 10, sr: -7, x: 0, y: -8, r: 0, tape: "mint" },
+  },
+  {
+    id: "perfume-chrome",
+    type: "image",
+    src: "/media/vfx/perfume-chrome.jpg",
+    width: 480,
+    height: 270,
+    caption: "Perfume bottle · chrome cap",
+    alt: "3D render of a dark glass perfume bottle with a chrome cap",
+    pile: { w: 185, sx: 12, sy: 40, sr: 6, x: 54, y: 4, r: 7, tape: "blue" },
+  },
+  {
+    id: "perfume-black",
+    type: "image",
+    src: "/media/vfx/perfume-black.jpg",
+    width: 480,
+    height: 270,
+    caption: "Perfume bottle · black cap",
+    alt: "3D render of the perfume bottle with a black cap",
+    pile: { w: 185, sx: 0, sy: 32, sr: -2, x: 108, y: 16, r: 14, tape: "orange", label: "lookdev" },
+  },
+];
+
+const memecoin: PileItem[] = [
+  {
+    id: "wallet",
+    type: "image",
+    src: "/media/memecoin/wallet.jpg",
+    width: 1084,
+    height: 692,
+    caption: "Wallet · +205.98%",
+    alt: "Wallet balance of $657.21, up $442.42 (+205.98%)",
+    pile: { w: 210, sx: -8, sy: 4, sr: -5, x: -84, y: 4, r: -9, tape: "yellow" },
+  },
+  {
+    id: "pnl-chart",
+    type: "image",
+    src: "/media/memecoin/pnl-chart.jpg",
+    width: 945,
+    height: 306,
+    caption: "Realized PnL",
+    alt: "Realized PnL chart for SOL trades over time",
+    pile: { w: 235, sx: 10, sy: 56, sr: 4, x: 0, y: -8, r: 0, tape: "blue" },
+  },
+  {
+    id: "pnl-list",
+    type: "image",
+    src: "/media/memecoin/pnl-list.jpg",
+    width: 267,
+    height: 369,
+    caption: "Top trades by PnL",
+    alt: "Top trades by PnL, best +$151.4 (+167.8%)",
+    pile: { w: 115, sx: 2, sy: 0, sr: -2, x: 84, y: 4, r: 9, tape: "pink" },
+  },
+];
+
+const concert: PileItem[] = [
+  {
+    id: "circus-maximus",
+    type: "image",
+    src: "/media/concert/circus-maximus.jpg",
+    width: 960,
+    height: 540,
+    caption: "Circus Maximus",
+    alt: "Crowd filming the Circus Maximus screen in red light",
+    pile: { w: 210, sx: -10, sy: 6, sr: -5, x: -84, y: 4, r: -9, tape: "yellow" },
+  },
+  {
+    id: "big-screen",
+    type: "image",
+    src: "/media/concert/big-screen.jpg",
+    width: 960,
+    height: 540,
+    caption: "Travis Scott on the big screen",
+    alt: "Travis Scott on the big screen in blue light above the crowd",
+    pile: { w: 210, sx: 12, sy: -2, sr: 4, x: 0, y: -8, r: 0, tape: "blue" },
+  },
+  {
+    id: "crowd-clip",
+    type: "video",
+    src: "/media/concert/crowd-clip.mp4",
+    poster: "/media/concert/crowd-clip-poster.jpg",
+    width: 720,
+    height: 1280,
+    caption: "Live from the crowd",
+    alt: "Clip from the Travis Scott show: the stage in smoke and lights",
+    pile: { w: 210, sx: 0, sy: 14, sr: -1.5, x: 84, y: 4, r: 9, tape: "orange", label: "live ▶", cropWide: true },
+  },
+];
+
+const winners: Media = {
+  id: "winners",
+  type: "image",
+  src: "/images/winners-marked.jpg",
+  width: 990,
+  height: 466,
+  caption: "Solana Fall School · winners",
+  alt: "Solana Fall School winners announcement, with Fundra (Dweet Parikh) circled",
+};
+
+/** Lightbox groups. The key order within a group is the browsing order. */
+export const mediaGroups = {
+  vfx: { label: "VFX", items: vfx },
+  memecoin: { label: "Memecoin", items: memecoin },
+  concert: { label: "Travis Scott", items: concert },
+  fallSchool: { label: "Fall School", items: [winners] },
+};
+
+/* ---------- Code banner snippets (spec §7.2) ---------- */
+
+export const snippets: { file: string; code: string }[] = [
+  {
+    file: "ownership.rs",
+    code: `fn main() {
+    let love = "Solana";
+    let me = love; // moved
+    println!("I don't own anything anymore.");
+}`,
+  },
+  {
+    file: "debugging.rs",
+    code: `fn main() {
+    loop { code(); debug();
+        panic!("Why is this not working?"); }
+}`,
+  },
+  {
+    file: "solana_dev.rs",
+    code: `fn main() {
+    let (balance, bugs) = (0, u64::MAX);
+    println!("{bugs} bugs, {balance} SOL");
+}`,
+  },
+  {
+    file: "main.rs",
+    code: `fn main() {
+    let career = "Solana Developer";
+    loop { learn(); build(); ship(); debug(); }
+}`,
+  },
+  {
+    file: "chaos.rs",
+    code: `fn main() { match my_life() {
+    Ok(_) => println!("Shipped!"),
+    Err(_) => panic!("Works on my machine"),
+} }`,
+  },
+  {
+    file: "balance.rs",
+    code: `fn main() {
+    let mut balance = 0;
+    while balance == 0 { build_on_solana(); }
+}`,
+  },
+];
+
+/* ---------- Page content ---------- */
+
+const github = "https://github.com/dweetparikh";
+const email = "dweet.parikh16@gmail.com";
+/** TODO: replace with the real repository URL for each project. */
+const repoPlaceholder = github;
+
+export const site = {
+  meta: {
+    title: "Dweet Parikh — Solana Program Engineer",
+    description:
+      "Solana developer writing Rust, Anchor and TypeScript. Top 5 and Demo Day winner at Solana Fall School 2026 with Fundra.",
+  },
+  themeColor: {
+    light: "#F5F4EF",
+    dark: "#0F0F0D",
+  },
+  themeToggle: {
+    toDark: "Switch to dark mode",
+    toLight: "Switch to light mode",
+    lightIcon: "/emoji/fullmoon.png",
+    darkIcon: "/emoji/newmoon.png",
+  },
+  email,
+  newTabHint: "(opens in new tab)",
+
+  nav: {
+    logoText: "DP",
+    homeLabel: "Dweet Parikh, home",
+    links: [
+      { label: "Projects", href: "#projects" },
+      { label: "Stack", href: "#stack" },
+      { label: "Experience", href: "#experience" },
+      { label: "Education", href: "#education" },
+    ] satisfies Link[],
+    github: { label: "GitHub ↗", href: github } satisfies Link,
+  },
+
+  measure: "860",
+
+  hero: {
+    name: "Dweet Parikh",
+    subtitle: "Solana Program Engineer.",
+    photo: { src: "/images/dweet.jpg", alt: "Dweet Parikh", size: 460 },
+    codeDirectory: "src/",
+    initialSnippet: "main.rs",
+    codeDescription:
+      "fn main() loops through learn, build, ship and debug: a rotating set of joke Rust snippets.",
+    sticker: {
+      lines: ["Fall School", "2026", "WINNER!"],
+      label: "Fall School 2026 winner. Open the winners announcement",
+    },
+  },
+
+  info: {
+    skills: [
+      { word: "Rust", logos: ["Rust"] },
+      { word: "Anchor", logos: ["Anchor"] },
+      { word: "TypeScript", logos: ["TypeScript"] },
+      { word: "Full-stack", logos: ["React", "Next.js", "Node.js", "Bun", "SQL"] },
+    ],
+    location: "Mumbai, India · remote or on-site",
+    socials: [
+      { label: "X", href: "https://x.com/DweetParikh" },
+      { label: "GitHub", href: github },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/dweetparikh/" },
+    ] satisfies Link[],
+  },
+
+  bio: {
+    file: "~/dweet/BIO.md",
+    edited: "last edited: just now",
+    heading: "Gm, I'm Dweet",
+    first:
+      "I'm a Solana developer who speaks fluent Rust, Anchor and TypeScript, and mostly polite English to the borrow checker. I spent fifteen months at 100xDevs building DEXs and crypto payment gateways, then seven weeks at Solana School discovering that every problem is a PDA if you squint hard enough.",
+    second: {
+      before: "I came out ",
+      highlight: "Top 5",
+      after:
+        " with Fundra, a crowdfunding app that locks your money in escrow until the backers vote — trust issues, but make it on-chain. It got a live demo on the Solana Developers X account, which I'm choosing to count as being on TV.",
+    },
+    third:
+      "Now I'm looking for a role writing programs, not tutorials — remote or on-site, as long as there's a terminal. Will debug for chai; will write tests for better chai.",
+  },
+
+  projects: {
+    heading: "Projects",
+    demoLabel: "▶ watch demo",
+    codeLabel: "code ↗",
+    items: [
+      {
+        name: "Baska",
+        logo: { src: "/logos/baska.png", variant: "icon" as const, width: 512, height: 512 },
+        badge: { text: "HACKATHON", color: "orange" as const },
+        description:
+          "Tokenized-stock mutual funds for everyday investors who know SIPs and FDs but not crypto.",
+        tags: ["Rust", "Anchor", "Solana", "TypeScript", "Next.js"],
+        demo: "https://www.youtube.com/watch?v=7YmxOpETxBA&t=13s",
+        code: repoPlaceholder,
+      },
+      {
+        name: "Fundra",
+        logo: { src: "/logos/fundra.jpg", variant: "onBlack" as const, width: 284, height: 299 },
+        badge: { text: "WINNER", color: "mint" as const },
+        description:
+          "Milestone-gated crowdfunding in any SPL token. PDA-held vault, weighted votes per tranche, refunds anyone can trigger, Metaplex Core receipts.",
+        tags: ["Rust", "Anchor", "Metaplex Core", "React"],
+        demo: "https://x.com/DweetParikh/status/2112207826697515373",
+        code: repoPlaceholder,
+      },
+      {
+        name: "BundleFi",
+        logo: null,
+        badge: null,
+        description:
+          "On-chain mutual funds: baskets of tokenized stocks, share tokens at NAV, in-kind redemption and a keeper bot for prices and rebalancing.",
+        tags: ["Anchor", "TypeScript", "Next.js"],
+        demo: null,
+        code: repoPlaceholder,
+      },
+    ],
+  },
+
+  stack: {
+    heading: "Stack",
+    subheading: "on-chain + full-stack",
+    rows: [
+      { label: "On-chain", chips: ["Rust", "Anchor", "Pinocchio", "Token-2022", "Transfer Hooks"] },
+      { label: "Solana tooling", chips: ["Metaplex Core", "Codama", "Geyser", "LiteSVM"] },
+      { label: "Frontend", chips: ["TypeScript", "React", "Next.js", "DOM", "Styling React apps"] },
+      {
+        label: "Backend",
+        chips: ["Node.js", "Bun", "Cloudflare Workers", "HTTP servers", "WebSockets", "WebRTC"],
+      },
+      { label: "Databases", chips: ["SQL", "NoSQL", "ORMs"] },
+    ],
+  },
+
+  experience: {
+    heading: "Experience",
+    entries: [
+      {
+        title: "Solana School · Fall Class",
+        logo: "/logos/solana-developers.jpg",
+        location: "Remote, India",
+        meta: {
+          role: "Fellow · ",
+          highlight: "Top 5 & Demo Day winner",
+          dates: "08.2026 – 10.2026",
+        },
+        summary: "Selected for a 7-week hands-on program on building and shipping on Solana.",
+        bullets: [
+          "Built a strong grasp of Solana architecture, PDAs and Anchor program development, including vault and escrow patterns.",
+          "Worked with Token-2022, transfer hooks, native Rust, Pinocchio and compute-unit optimization for efficient programs.",
+          "Explored Metaplex, Codama, IDLs, client generation and Geyser-based indexing with real-time data streams.",
+        ],
+        tags: ["Anchor", "Token-2022", "Pinocchio", "Metaplex", "Codama", "Geyser"],
+      },
+      {
+        title: "100xDevs · Web3 Cohort",
+        logo: "/logos/100xdevs.jpg",
+        location: "Remote, India",
+        meta: { role: "Fellow", highlight: null, dates: "08.2024 – 11.2025" },
+        summary: null,
+        bullets: [
+          "Completed the 100xDevs Web3 Cohort with hands-on full-stack and blockchain development.",
+          "Built real-time applications, crypto payment gateways and decentralized exchanges (DEXs).",
+          "Sharpened Rust, smart contracts and token standards including ERC-20 and ERC-721.",
+        ],
+        tags: ["Rust", "Smart Contracts", "ERC-20", "ERC-721", "Node.js", "React"],
+      },
+    ],
+  },
+
+  education: {
+    heading: "Education",
+    title: "Bachelor of Computer Applications",
+    location: "Mumbai, India",
+    school: "Smt. P. D. Hinduja Trust's K.P.B. Hinduja College of Commerce (YCMOU)",
+    dates: "2023 – 2026",
+  },
+
+  offTheClock: {
+    heading: "Off the clock",
+    aside: "the non-Rust parts of me",
+    hint: "hover to fan out · click to open ↓",
+    openPrefix: "Open",
+    cards: [
+      {
+        kind: "photos" as const,
+        title: "VFX & animation",
+        marker: "blue" as const,
+        copy: "Keyframes before code frames.",
+        ticket: null,
+        group: "vfx" as const,
+        pileHeight: 270,
+        pileLabel: "VFX and animation work. Hover or focus to fan the photos out.",
+      },
+      {
+        kind: "photos" as const,
+        title: "Memecoin trading",
+        marker: "orange" as const,
+        copy: "Receipts, not vibes. Read the contract first. Always.",
+        ticket: null,
+        group: "memecoin" as const,
+        pileHeight: 250,
+        pileLabel: "Memecoin trading receipts. Hover or focus to fan the photos out.",
+      },
+      {
+        kind: "photos" as const,
+        title: "Travis Scott · live",
+        marker: "yellow" as const,
+        copy: "Hip hop on loop ♪",
+        /** TODO: replace [CITY] with the concert city. */
+        ticket: "ADMIT ONE · CIRCUS MAXIMUS · 19.11.2025 · [CITY]",
+        group: "concert" as const,
+        pileHeight: 210,
+        pileLabel: "Travis Scott concert photos. Hover or focus to fan the photos out.",
+      },
+      {
+        kind: "note" as const,
+        title: "Video editing",
+        marker: "pink" as const,
+        rotate: 1.4,
+        copy: "I cut my own demo videos.",
+      },
+      {
+        kind: "note" as const,
+        title: "Social media",
+        marker: "mint" as const,
+        rotate: -0.8,
+        copy: "Ran marketing. Now I post the builds.",
+      },
+    ],
+  },
+
+  footer: {
+    note: {
+      before:
+        "Looking for a role where I'm writing programs, remote or on-site — please ",
+      circled: "reach me",
+      after: " if this page doesn't say enough",
+    },
+    runnerNote: "rest mode ↓",
+    lotus: "/emoji/lotus.png",
+    runner: "/emoji/runner.png",
+  },
+} as const;

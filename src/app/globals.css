@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens (spec §4) ---------- */
+:root,
+.light {
+  color-scheme: light;
+  --paper: #f5f4ef;
+  --grid: #e3e1d8;
+  --sheet: #fbfaf6;
+  --ink: #161616;
+  --ink2: #333333;
+  --muted: #555555;
+  --faint: #6f6b5e;
+  --rule: #d9d6cc;
+  --rule2: #cfcbbf;
+  --hatch: #e2ded3;
+  --hatch2: #ece9e0;
+  --tag: #bdb8a9;
+  --accent: #2f5bff;
+  --red: #e0482f;
+  --check: #128a45;
+  --edge: #161616;
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: #0f0f0d;
+  --grid: #1e1d1a;
+  --sheet: #151513;
+  --ink: #f2f0e8;
+  --ink2: #d6d3c9;
+  --muted: #a6a296;
+  --faint: #8e8a7e;
+  --rule: #2c2b27;
+  --rule2: #3a3833;
+  --hatch: #23221e;
+  --hatch2: #1c1b18;
+  --tag: #45423b;
+  --accent: #8ea6ff;
+  --red: #ff8466;
+  --check: #4ade80;
+  --edge: #ffffff;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-grid: var(--grid);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-rule: var(--rule);
+  --color-rule2: var(--rule2);
+  --color-hatch: var(--hatch);
+  --color-hatch2: var(--hatch2);
+  --color-tag: var(--tag);
+  --color-accent: var(--accent);
+  --color-red: var(--red);
+  --color-check: var(--check);
+  --color-edge: var(--edge);
+
+  /* Fixed marker colours: identical in both themes */
+  --color-marker-yellow: #ffe14d;
+  --color-marker-mint: #6ef09a;
+  --color-marker-orange: #ffb35c;
+  --color-marker-blue: #7fc8ff;
+  --color-marker-pink: #ff9bcb;
+  --color-marker-coral: #ff5a4e;
+  --color-marker-ink: #111111;
+
+  /* The variables of the same name are set on <html> by next/font */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-hand: var(--font-hand);
+  --font-marker: var(--font-marker);
+}
+
+/* ---------- Graph paper (spec §5) ---------- */
+@layer base {
+  body {
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: center top;
+    color: var(--ink);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* ---------- Notebook sheet (spec §5) ---------- */
+  .sheet {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+    margin-inline: auto;
+    background: var(--sheet);
+    border-inline: 1px solid var(--rule2);
+    box-shadow: 0 0 0 8px var(--paper);
+    transition: background-color 150ms;
+  }
+
+  .h2 {
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* ---------- Hatching (spec §5) ---------- */
+  .hatch {
+    --stripe: var(--hatch);
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0 9px,
+      var(--stripe) 9px 10px
+    );
+  }
+
+  .hatch-banner {
+    --stripe: var(--hatch2);
+  }
+
+  /* ---------- Code card (spec §7.2) ---------- */
+  .code-card {
+    background: var(--sheet);
+    border: 1.5px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: rotate(-1deg);
+  }
+
+  /* ---------- Photo pile, stacked state (spec §7.7) ---------- */
+  .pile-item {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    padding: 6px;
+    background: #fbfaf6;
+    border: 1px solid #161616;
+    box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.18);
+    transform-origin: 50% 90%;
+    transform: translate(var(--sx), var(--sy)) rotate(var(--sr));
+  }
+
+  .pile-tape {
+    position: absolute;
+    top: -11px;
+    left: 34%;
+    width: 60px;
+    height: 20px;
+    transform: rotate(-4deg);
+    pointer-events: none;
+  }
+
+  /* ---------- Theme toggle: moon card flip (spec §7.11) ---------- */
+  .moon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -14px 0 0 -14px;
+    backface-visibility: hidden;
+    opacity: 0;
+    transform: rotateY(180deg);
+    transition:
+      transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .moon[data-active="true"] {
+    opacity: 1;
+    transform: rotateY(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon {
+    transition: none;
+  }
+}
