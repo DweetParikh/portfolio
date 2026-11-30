@@ -517,15 +517,15 @@ export const site = {
     edited: "last edited: just now",
     heading: "Gm, I'm Dweet",
     first:
-      "I'm a Solana developer who speaks fluent Rust, Anchor and TypeScript, and mostly polite English to the borrow checker. I spent fifteen  at 100xDevs building DEXs and crypto payment gateways, then seven weeks at Solana School discovering that every problem is a PDA if you squint hard enough.",
+      "I'm a full-stack developer who builds everything from the frontend to on-chain Solana programs, speaks fluent TypeScript, Rust and Anchor, and mostly polite English to Claude so it keeps working for me. At 100xDevs I learned full-stack engineering from scratch and then got into web3 development, before spending seven weeks at Solana School discovering that every problem is a PDA if you squint hard enough.",
     second: {
       before: "I came out ",
       highlight: "Top 5",
       after:
-        " with Fundra, a crowdfunding app that locks your money in escrow until the backers vote — trust issues, but make it on-chain. It got a live demo on the Solana Developers X account, which I'm choosing to count as being on TV.",
+        " with Fundra, a crowdfunding app that locks your money in escrow until the backers vote, but make it on-chain. It got a live demo on the Solana Developers X account, which I'm choosing to count as being on TV.",
     },
     third:
-      "Now I'm looking for a role writing programs, not tutorials, as long as there's a terminal. Will debug for pizza; will write tests for better pizza + redbull.",
+      "Looking for a team that ships to mainnet and not just to Twitter. Will debug for pizza; will write tests for better pizza. Also a recovering social media marketer, because shipping is only half the job and the other half is getting people to actually use it.",
   },
 
   projects: {
