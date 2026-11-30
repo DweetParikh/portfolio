@@ -512,7 +512,7 @@ export const site = {
         " with Fundra, a crowdfunding app that locks your money in escrow until the backers vote — trust issues, but make it on-chain. It got a live demo on the Solana Developers X account, which I'm choosing to count as being on TV.",
     },
     third:
-      "Now I'm looking for a role writing programs, not tutorials — remote or on-site, as long as there's a terminal. Will debug for chai; will write tests for better chai.",
+      "Now I'm looking for a role writing programs, not tutorials, as long as there's a terminal. Will debug for pizza; will write tests for better pizza + redbull.",
   },
 
   projects: {
