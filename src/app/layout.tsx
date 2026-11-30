@@ -68,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           {children}
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
