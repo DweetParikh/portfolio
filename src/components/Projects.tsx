@@ -1,12 +1,10 @@
 import Image from "next/image";
-import { site } from "@/content/site";
+import { site, type Project } from "@/content/site";
 import { EmojiStickers } from "./EmojiSticker";
 import { ProjectsNote } from "./MarginNote";
 import { ProjectsBrace } from "./ProjectsBrace";
 import { ExternalLink } from "./ExternalLink";
 import { TagList } from "./TagList";
-
-type Project = (typeof site.projects.items)[number];
 
 const badgeColor = {
   orange: "bg-marker-orange",
@@ -44,7 +42,7 @@ function LogoTile({ logo }: { logo: NonNullable<Project["logo"]> }) {
 }
 
 export function Projects() {
-  const { heading, items, demoLabel, codeLabel } = site.projects;
+  const { heading, items, demoLabel, liveLabel, liveAriaLabel, codeLabel } = site.projects;
 
   return (
     <section id="projects" aria-labelledby="projects-heading" className="relative border-b border-rule">
@@ -70,7 +68,7 @@ export function Projects() {
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-4 font-mono text-[13px]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[13px] whitespace-nowrap max-sm:w-full">
                 {project.demo && (
                   <ExternalLink
                     href={project.demo}                    className="border border-marker-ink bg-marker-yellow px-2 py-[3px] text-marker-ink"
@@ -78,7 +76,19 @@ export function Projects() {
                     {demoLabel}
                   </ExternalLink>
                 )}
-                <ExternalLink href={project.code} className="underline underline-offset-4 hover:text-accent">
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={liveAriaLabel(project.name)}
+                    className="live-link flex items-center gap-1.5 border border-marker-ink bg-marker-mint px-2 py-[3px] text-marker-ink"
+                  >
+                    <span aria-hidden="true" className="live-dot size-[7px] rounded-full bg-marker-ink" />
+                    {liveLabel}
+                  </a>
+                )}
+                <ExternalLink href={project.code}className="underline underline-offset-4 hover:text-accent">
                   {codeLabel}
                 </ExternalLink>
               </div>

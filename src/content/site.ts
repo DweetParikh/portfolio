@@ -359,6 +359,54 @@ const siteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");
 
+export type Project = {
+  name: string;
+  logo: { src: string; variant: "icon" | "onBlack"; width: number; height: number } | null;
+  badge: { text: string; color: "orange" | "mint" } | null;
+  description: string;
+  tags: string[];
+  demo: string | null;
+  code: string;
+  /** Leave out when there is no live site; the link is then not shown. */
+  live?: string;
+};
+
+const projectList: Project[] = [
+  {
+    name: "Baska",
+    logo: { src: "/logos/baska.png", variant: "icon", width: 512, height: 512 },
+    badge: { text: "HACKATHON", color: "orange" },
+    description:
+      "Tokenized-stock mutual funds for everyday investors who know SIPs and FDs but not crypto.",
+    tags: ["Rust", "Anchor", "Solana", "TypeScript", "Next.js"],
+    demo: "https://www.youtube.com/watch?v=7YmxOpETxBA&t=13s",
+    code: "https://github.com/DweetParikh/Baska",
+    live: "https://baskaonchain.vercel.app",
+  },
+  {
+    name: "Fundra",
+    logo: { src: "/logos/fundra.jpg", variant: "onBlack", width: 284, height: 299 },
+    badge: { text: "WINNER", color: "mint" },
+    description:
+      "Milestone-gated crowdfunding in any SPL token. PDA-held vault, weighted votes per tranche, refunds anyone can trigger, Metaplex Core receipts.",
+    tags: ["Rust", "Anchor", "Metaplex Core", "React"],
+    demo: "https://x.com/DweetParikh/status/2112207826697515373",
+    code: "https://github.com/DweetParikh/Fundra",
+    live: "https://fundraonchain.vercel.app/",
+  },
+  {
+    name: "BundleFi",
+    logo: null,
+    badge: null,
+    description:
+      "On-chain mutual funds: baskets of tokenized stocks, share tokens at NAV, in-kind redemption and a keeper bot for prices and rebalancing.",
+    tags: ["Anchor", "TypeScript", "Next.js"],
+    demo: null,
+    code: "https://github.com/DweetParikh/BundleFi",
+    live: "https://bundlefi.vercel.app",
+  },
+];
+
 export const site = {
   meta: {
     title: "Dweet Parikh — Solana Program Engineer",
@@ -424,7 +472,7 @@ export const site = {
 
   hero: {
     name: "Dweet Parikh",
-    subtitle: "Solana Program Engineer.",
+    subtitle: "stacking code day by day",
     photo: { src: "/images/dweet.jpg", alt: "Dweet Parikh", size: 460 },
     codeDirectory: "src/",
     initialSnippet: "main.rs",
@@ -443,7 +491,7 @@ export const site = {
       { word: "TypeScript", logos: ["TypeScript"] },
       { word: "Full-stack", logos: ["React", "Next.js", "Node.js", "Bun", "SQL"] },
     ],
-    location: "Mumbai, India · remote or on-site",
+    location: "India · remote or on-site",
     socials: [
       { label: "X", href: "https://x.com/DweetParikh" },
       { label: "GitHub", href: github },
@@ -470,39 +518,10 @@ export const site = {
   projects: {
     heading: "Projects",
     demoLabel: "▶ watch demo",
+    liveLabel: "live ↗",
+    liveAriaLabel: (name: string) => `Open the live ${name} site (opens in new tab)`,
     codeLabel: "code ↗",
-    items: [
-      {
-        name: "Baska",
-        logo: { src: "/logos/baska.png", variant: "icon" as const, width: 512, height: 512 },
-        badge: { text: "HACKATHON", color: "orange" as const },
-        description:
-          "Tokenized-stock mutual funds for everyday investors who know SIPs and FDs but not crypto.",
-        tags: ["Rust", "Anchor", "Solana", "TypeScript", "Next.js"],
-        demo: "https://www.youtube.com/watch?v=7YmxOpETxBA&t=13s",
-        code: "https://github.com/DweetParikh/Baska",
-      },
-      {
-        name: "Fundra",
-        logo: { src: "/logos/fundra.jpg", variant: "onBlack" as const, width: 284, height: 299 },
-        badge: { text: "WINNER", color: "mint" as const },
-        description:
-          "Milestone-gated crowdfunding in any SPL token. PDA-held vault, weighted votes per tranche, refunds anyone can trigger, Metaplex Core receipts.",
-        tags: ["Rust", "Anchor", "Metaplex Core", "React"],
-        demo: "https://x.com/DweetParikh/status/2112207826697515373",
-        code: "https://github.com/DweetParikh/Fundra",
-      },
-      {
-        name: "BundleFi",
-        logo: null,
-        badge: null,
-        description:
-          "On-chain mutual funds: baskets of tokenized stocks, share tokens at NAV, in-kind redemption and a keeper bot for prices and rebalancing.",
-        tags: ["Anchor", "TypeScript", "Next.js"],
-        demo: null,
-        code: "https://github.com/DweetParikh/BundleFi",
-      },
-    ],
+    items: projectList,
   },
 
   stack: {
@@ -621,7 +640,7 @@ export const site = {
   footer: {
     note: {
       before:
-        "Looking for a role where I'm writing programs, remote or on-site — please ",
+        "Looking for a role where I'm writing programs, please ",
       circled: "reach me",
       after: " if this page doesn't say enough",
     },
