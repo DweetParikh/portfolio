@@ -62,8 +62,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="antialiased">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange={false}
         >
           {children}
