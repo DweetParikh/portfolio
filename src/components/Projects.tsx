@@ -1,5 +1,8 @@
 import Image from "next/image";
 import { site } from "@/content/site";
+import { EmojiStickers } from "./EmojiSticker";
+import { ProjectsNote } from "./MarginNote";
+import { ProjectsBrace } from "./ProjectsBrace";
 import { ExternalLink } from "./ExternalLink";
 import { TagList } from "./TagList";
 
@@ -85,6 +88,10 @@ export function Projects() {
           </div>
         </article>
       ))}
+
+      <ProjectsBrace />
+      <ProjectsNote />
+      <EmojiStickers section="projects" />
     </section>
   );
 }

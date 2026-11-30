@@ -1,4 +1,6 @@
-import { mediaGroups, site } from "@/content/site";
+import { site } from "@/content/site";
+import { EmojiStickers } from "./EmojiSticker";
+import { SideQuestNote } from "./MarginNote";
 import { markerBg } from "./markers";
 import { PhotoPile } from "./PhotoPile";
 import { StickyNote } from "./StickyNote";
@@ -44,7 +46,7 @@ export function OffTheClock() {
               )}
               <p className="font-hand text-[19px] font-medium text-muted">{hint}</p>
               <PhotoPile
-                items={mediaGroups[card.group].items}
+                group={card.group}
                 height={card.pileHeight}
                 label={card.pileLabel}
               />
@@ -52,6 +54,9 @@ export function OffTheClock() {
           ),
         )}
       </div>
+
+      <SideQuestNote />
+      <EmojiStickers section="offTheClock" />
     </section>
   );
 }

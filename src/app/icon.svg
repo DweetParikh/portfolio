@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#FBFAF6"/>
+  <rect x="4" y="9" width="24" height="15" fill="#FFE14D"/>
+  <rect x="1" y="1" width="30" height="30" fill="none" stroke="#161616" stroke-width="2"/>
+  <!-- "DP" drawn as paths, so it never depends on installed fonts -->
+  <g fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M7.5 10.5 H10 C17 10.5 17 21.5 10 21.5 H7.5 Z"/>
+    <path d="M19 22.7 V10.5 H21.5 C26.5 10.5 26.5 17 21.5 17 H19"/>
+  </g>
+</svg>

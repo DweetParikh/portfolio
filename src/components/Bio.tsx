@@ -1,4 +1,6 @@
 import { site } from "@/content/site";
+import { EmojiStickers } from "./EmojiSticker";
+import { TopFive } from "./TopFive";
 
 export function Bio() {
   const { file, edited, heading, first, second, third } = site.bio;
@@ -20,16 +22,11 @@ export function Bio() {
       <p className={paragraph}>{first}</p>
       <p className={paragraph}>
         {second.before}
-        {/* ProofCard and lightbox arrive in Phase 3 */}
-        <button
-          type="button"
-          className="cursor-zoom-in border-b-2 border-dashed border-marker-ink bg-marker-yellow px-1 text-marker-ink"
-        >
-          {second.highlight}
-        </button>
+        <TopFive>{second.highlight}</TopFive>
         {second.after}
       </p>
       <p className={paragraph}>{third}</p>
+      <EmojiStickers section="bio" />
     </section>
   );
 }

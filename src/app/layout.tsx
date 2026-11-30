@@ -20,6 +20,8 @@ const hand = Caveat({
   subsets: ["latin"],
   weight: ["500", "700"],
   variable: "--font-hand",
+  // Nothing on a phone's first screen uses it, so it should not delay what does
+  preload: false,
 });
 
 const marker = Gochi_Hand({
@@ -28,9 +30,17 @@ const marker = Gochi_Hand({
   variable: "--font-marker",
 });
 
+const { title, description, url, twitterCreator } = site.meta;
+
 export const metadata: Metadata = {
-  title: site.meta.title,
-  description: site.meta.description,
+  metadataBase: new URL(url),
+  title,
+  description,
+  authors: [{ name: site.hero.name }],
+  alternates: { canonical: "/" },
+  // The social image comes from opengraph-image.tsx
+  openGraph: { type: "website", url: "/", siteName: site.hero.name, title, description },
+  twitter: { card: "summary_large_image", creator: twitterCreator, title, description },
 };
 
 export const viewport: Viewport = {

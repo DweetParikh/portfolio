@@ -188,6 +188,8 @@ export const mediaGroups = {
   fallSchool: { label: "Fall School", items: [winners] },
 };
 
+export type MediaGroupKey = keyof typeof mediaGroups;
+
 /* ---------- Code banner snippets (spec §7.2) ---------- */
 
 export const snippets: { file: string; code: string }[] = [
@@ -236,6 +238,113 @@ export const snippets: { file: string; code: string }[] = [
   },
 ];
 
+/* ---------- Emoji used by the sticker gun and confetti ---------- */
+
+export const emojiPath = (name: string) => `/emoji/${name}.png`;
+
+/** The 23 sticker emoji (everything except the two moons). */
+export const stickerEmoji = [
+  "technologist", "nerd", "goat", "fire", "pizza", "beer", "laptop", "moneywings",
+  "moneybag", "medal", "runner", "anger", "skull", "devil", "rickshaw", "lifter",
+  "moneymouth", "slot", "guitar", "ticket", "motorcycle", "lotus", "racecar",
+];
+
+export const confettiEmoji = ["medal", "fire", "moneywings"];
+
+/* ---------- Margin decorations (spec §8) ---------- */
+
+export type Side = "left" | "right";
+
+/** `offset` is the gap in px between the decoration and the sheet edge. */
+export type Placement = { side: Side; offset: number; top: number; size: number; rot: number };
+
+export type EmojiSection =
+  | "hero"
+  | "bio"
+  | "projects"
+  | "experience"
+  | "education"
+  | "offTheClock"
+  | "footer";
+
+const emoji = (
+  name: string,
+  side: Side,
+  offset: number,
+  top: number,
+  size: number,
+  rot: number,
+) => ({ name, side, offset, top, size, rot });
+
+export const emojiPlacements: Record<EmojiSection, (Placement & { name: string })[]> = {
+  hero: [
+    emoji("technologist", "left", 72, 20, 74, -8),
+    emoji("nerd", "left", 175, 210, 58, 10),
+    // The goat's position is final
+    emoji("goat", "right", 150, -6, 68, 6),
+  ],
+  bio: [
+    emoji("fire", "left", 82, 250, 56, -6),
+    emoji("pizza", "right", 74, 30, 66, 12),
+    emoji("beer", "right", 172, 230, 62, -9),
+  ],
+  projects: [
+    emoji("laptop", "left", 84, 40, 72, -5),
+    emoji("moneywings", "left", 172, 230, 66, 9),
+    emoji("moneybag", "left", 76, 420, 64, -11),
+  ],
+  experience: [
+    emoji("medal", "left", 92, 60, 68, 7),
+    emoji("runner", "left", 172, 340, 66, -4),
+    emoji("anger", "right", 84, 110, 52, 14),
+    emoji("skull", "right", 172, 300, 58, -10),
+    emoji("devil", "right", 92, 500, 58, 8),
+  ],
+  education: [
+    emoji("lifter", "left", 142, -4, 68, 5),
+    emoji("rickshaw", "right", 92, 6, 74, -6),
+  ],
+  offTheClock: [
+    emoji("moneymouth", "left", 152, 24, 60, -7),
+    emoji("slot", "left", 96, 560, 68, 6),
+    emoji("guitar", "right", 80, 34, 76, -14),
+    emoji("ticket", "right", 170, 260, 72, 8),
+    emoji("motorcycle", "right", 74, 470, 74, -5),
+  ],
+  footer: [emoji("lotus", "left", 110, 30, 72, 4), emoji("racecar", "right", 88, 56, 78, -6)],
+};
+
+const logo = (
+  name: string,
+  side: Side,
+  offset: number,
+  top: number,
+  size: number,
+  rot: number,
+  tape: Marker,
+) => ({ name, src: `/tech/${name}.png`, side, offset, top, size, rot, tape });
+
+export const stackLogos = [
+  logo("rust", "left", 150, 36, 62, -8, "yellow"),
+  logo("anchor", "left", 48, 118, 54, 6, "blue"),
+  logo("typescript", "left", 128, 212, 50, -4, "pink"),
+  logo("bun", "left", 40, 282, 58, 9, "mint"),
+  logo("sql", "left", 150, 350, 66, -3, "orange"),
+  logo("solana", "right", 56, 24, 50, 7, "pink"),
+  logo("react", "right", 150, 96, 58, -6, "yellow"),
+  logo("next", "right", 42, 186, 54, -10, "mint"),
+  logo("node", "right", 136, 262, 66, 5, "blue"),
+  logo("webrtc", "right", 54, 340, 50, -7, "orange"),
+];
+
+export const marginNotes = {
+  intro: ["← that's me,", "rust brain, TS hands"],
+  honest: ["the honest", "version →"],
+  stickerHint: ["psst… click the empty", "paper for stickers"],
+  projects: ["code's open,", "go poke around"],
+  sideQuest: { lead: "side questing:", word: "MAX" },
+};
+
 /* ---------- Page content ---------- */
 
 const github = "https://github.com/dweetparikh";
@@ -243,12 +352,23 @@ const email = "dweet.parikh16@gmail.com";
 /** TODO: replace with the real repository URL for each project. */
 const repoPlaceholder = github;
 
+/** Vercel sets the second variable at build time; set the first for a custom domain. */
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const site = {
   meta: {
     title: "Dweet Parikh — Solana Program Engineer",
     description:
       "Solana developer writing Rust, Anchor and TypeScript. Top 5 and Demo Day winner at Solana Fall School 2026 with Fundra.",
+    url: siteUrl,
+    twitterCreator: "@DweetParikh",
+    ogHighlight: "Top 5 · Solana Fall School 2026",
   },
+  skipLink: "Skip to content",
   themeColor: {
     light: "#F5F4EF",
     dark: "#0F0F0D",
@@ -275,6 +395,32 @@ export const site = {
   },
 
   measure: "860",
+
+  proofCard: {
+    media: winners,
+    caption: "Solana Fall School · winners",
+    hint: "that's me! ↑ · click to open",
+  },
+
+  logoLoop: {
+    command: "cargo build",
+    cursor: "▌",
+    check: "✓",
+    done: "Finished DP",
+  },
+
+  lightbox: {
+    backdropLabel: "Close viewer",
+    hint: "← → to browse · esc to close",
+    previous: "Previous item",
+    next: "Next item",
+    close: "✕ close",
+  },
+
+  stickerGun: {
+    label: "Slap a random emoji sticker onto the page margin",
+    reset: (count: number) => `↺ peel off ${count} ${count === 1 ? "sticker" : "stickers"}`,
+  },
 
   hero: {
     name: "Dweet Parikh",
@@ -334,7 +480,7 @@ export const site = {
           "Tokenized-stock mutual funds for everyday investors who know SIPs and FDs but not crypto.",
         tags: ["Rust", "Anchor", "Solana", "TypeScript", "Next.js"],
         demo: "https://www.youtube.com/watch?v=7YmxOpETxBA&t=13s",
-        code: repoPlaceholder,
+        code: "https://github.com/DweetParikh/Baska",
       },
       {
         name: "Fundra",
@@ -344,7 +490,7 @@ export const site = {
           "Milestone-gated crowdfunding in any SPL token. PDA-held vault, weighted votes per tranche, refunds anyone can trigger, Metaplex Core receipts.",
         tags: ["Rust", "Anchor", "Metaplex Core", "React"],
         demo: "https://x.com/DweetParikh/status/2112207826697515373",
-        code: repoPlaceholder,
+        code: "https://github.com/DweetParikh/Fundra",
       },
       {
         name: "BundleFi",
@@ -354,7 +500,7 @@ export const site = {
           "On-chain mutual funds: baskets of tokenized stocks, share tokens at NAV, in-kind redemption and a keeper bot for prices and rebalancing.",
         tags: ["Anchor", "TypeScript", "Next.js"],
         demo: null,
-        code: repoPlaceholder,
+        code: "https://github.com/DweetParikh/BundleFi",
       },
     ],
   },
@@ -450,7 +596,7 @@ export const site = {
         marker: "yellow" as const,
         copy: "Hip hop on loop ♪",
         /** TODO: replace [CITY] with the concert city. */
-        ticket: "ADMIT ONE · CIRCUS MAXIMUS · 19.11.2025 · [CITY]",
+        ticket: "ADMIT ONE · CIRCUS MAXIMUS · 19.11.2025 · [MUMBAI]",
         group: "concert" as const,
         pileHeight: 210,
         pileLabel: "Travis Scott concert photos. Hover or focus to fan the photos out.",

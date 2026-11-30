@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { LogoStickers } from "./LogoSticker";
 
 export function Stack() {
   const { heading, subheading, rows } = site.stack;
@@ -32,6 +33,8 @@ export function Stack() {
           </ul>
         </div>
       ))}
+
+      <LogoStickers />
     </section>
   );
 }

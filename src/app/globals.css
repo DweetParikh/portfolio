@@ -19,8 +19,9 @@
   --hatch2: #ece9e0;
   --tag: #bdb8a9;
   --accent: #2f5bff;
-  --red: #e0482f;
-  --check: #128a45;
+  /* Darker than spec §4 (#e0482f, #128a45) so small text meets WCAG AA */
+  --red: #c53f29;
+  --check: #117f3f;
   --edge: #161616;
 }
 
@@ -142,7 +143,205 @@
     transform: rotate(-1deg);
   }
 
-  /* ---------- Photo pile, stacked state (spec §7.7) ---------- */
+  /* ---------- DP logo: 7s loop (spec §7.1) ---------- */
+  .dp {
+    animation: dpW 7s ease-in-out infinite;
+  }
+  .dp::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--ink);
+    pointer-events: none;
+    animation: dpBox 7s linear infinite;
+  }
+  .dp-hl {
+    position: absolute;
+    inset: 8px 4px 6px 4px;
+    background: var(--color-marker-yellow);
+    animation: dpHl 7s ease-out infinite;
+  }
+  .dp-ink {
+    stroke-dasharray: 100;
+    animation: dpInk 7s cubic-bezier(0.6, 0.1, 0.3, 1) infinite;
+  }
+  .dp-svg {
+    animation: dpSvg 7s linear infinite;
+  }
+  .dp-idle {
+    animation: dpIdle 7s linear infinite;
+  }
+  .dp-build {
+    opacity: 0;
+    animation: dpBuild 7s linear infinite;
+  }
+  .dp-done {
+    opacity: 0;
+    animation: dpDone 7s linear infinite;
+  }
+  .dp-cursor {
+    animation: blink 1s steps(1) infinite;
+  }
+  .dp-text::before {
+    content: attr(data-text);
+  }
+
+  /* Surfaces that stay white in both themes keep the darker focus outline */
+  .pile-item,
+  .on-paper-white {
+    --accent: #2f5bff;
+  }
+
+  /* ---------- Typing cursor (spec §7.2) ---------- */
+  .code-cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    /* takes no width, so it can never push the line */
+    margin-right: -0.55em;
+    vertical-align: text-bottom;
+    background: var(--ink);
+    animation: blink 1s steps(1) infinite;
+  }
+
+  /* ---------- Proof card (spec §7.3) ---------- */
+  .proof-card {
+    position: absolute;
+    z-index: 30;
+    display: block;
+    width: 440px;
+    max-width: 86vw;
+    padding: 10px 10px 8px;
+    background: var(--sheet);
+    border: 1.5px solid var(--ink);
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.18);
+    line-height: 1.3;
+    text-align: left;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px) rotate(-1.5deg);
+    transition:
+      opacity 200ms ease-out,
+      transform 200ms ease-out,
+      visibility 200ms;
+  }
+  .proof-host:hover .proof-card,
+  .proof-host:focus-within .proof-card {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  /* Sits just under the sticker, which is smaller on phones */
+  .proof-card--sticker {
+    top: 108px;
+    right: 8px;
+  }
+  @media (min-width: 760px) {
+    .proof-card--sticker {
+      top: 134px;
+    }
+  }
+  /* Flush right once there is paper beside the sheet for the tilted corner */
+  @media (min-width: 880px) {
+    .proof-card--sticker {
+      right: 0;
+    }
+  }
+  .proof-card--inline {
+    left: 24px;
+    margin-top: 14px;
+  }
+  @media (min-width: 760px) {
+    .proof-card--inline {
+      top: calc(100% + 14px);
+      left: -60px;
+      margin-top: 0;
+    }
+  }
+  .proof-tape {
+    position: absolute;
+    top: -12px;
+    left: calc(50% - 45px);
+    width: 90px;
+    height: 22px;
+    background: rgba(255, 225, 77, 0.85);
+    transform: rotate(-4deg);
+  }
+
+  /* ---------- Confetti (spec §7.4) ---------- */
+  .confetti {
+    animation: burst 950ms cubic-bezier(0.15, 0.7, 0.3, 1) both;
+  }
+
+  /* ---------- Logo pop (spec §7.6) ---------- */
+  .tech-word {
+    position: relative;
+  }
+  .lg-pop {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    z-index: 60;
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    background: #ffffff;
+    border: 1.5px solid var(--ink);
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.18);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 6px) rotate(-3deg);
+    transition:
+      opacity 180ms ease-out,
+      transform 180ms ease-out,
+      visibility 180ms;
+  }
+  .lg-pop::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: calc(50% - 17px);
+    width: 34px;
+    height: 14px;
+    background: rgba(255, 225, 77, 0.85);
+    transform: rotate(4deg);
+  }
+  .tech-word:hover .lg-pop,
+  .tech-word:focus-within .lg-pop {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0) rotate(-3deg);
+  }
+  /*
+   * On narrow screens the five-logo pop is placed against the whole skills row
+   * instead of its own word, so it stays on screen wherever the word wraps.
+   */
+  @media (max-width: 999px) {
+    .tech-word:has(> .lg-pop--wide) {
+      position: static;
+    }
+    .lg-pop--wide {
+      left: -8px;
+      transform: translate(0, 6px) rotate(-3deg);
+    }
+    .tech-word:hover .lg-pop--wide,
+    .tech-word:focus-within .lg-pop--wide {
+      transform: translate(0, 0) rotate(-3deg);
+    }
+  }
+
+  /* ---------- Photo pile (spec §7.7) ---------- */
+  /* useFitFan adjusts these two only when a fan would leave the screen */
+  .pile {
+    --spread: 1;
+    --nudge: 0px;
+  }
+  .photo-card:hover,
+  .photo-card:focus-within {
+    z-index: 20;
+  }
   .pile-item {
     position: absolute;
     top: 22px;
@@ -153,8 +352,13 @@
     box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.18);
     transform-origin: 50% 90%;
     transform: translate(var(--sx), var(--sy)) rotate(var(--sr));
+    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-
+  .pile:hover .pile-item,
+  .pile:focus-within .pile-item {
+    transform: translate(calc(var(--x) * var(--spread) + var(--nudge)), var(--y))
+      rotate(var(--r)) scale(1.06);
+  }
   .pile-tape {
     position: absolute;
     top: -11px;
@@ -163,6 +367,32 @@
     height: 20px;
     transform: rotate(-4deg);
     pointer-events: none;
+  }
+
+  /* ---------- Emoji stickers with a die-cut edge (spec §7.8, §7.9) ---------- */
+  .emo,
+  .sticker-edge {
+    filter: drop-shadow(1.5px 0 0 var(--edge)) drop-shadow(-1.5px 0 0 var(--edge))
+      drop-shadow(0 1.5px 0 var(--edge)) drop-shadow(0 -1.5px 0 var(--edge))
+      drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.16));
+  }
+  .emo {
+    transform: rotate(var(--rot));
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .emo:hover {
+    transform: rotate(calc(var(--rot) * -1)) scale(1.15);
+  }
+  .slap {
+    animation: slap 380ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+
+  /* ---------- Runner (spec §7.10) ---------- */
+  .run {
+    animation: run 8s linear infinite;
+  }
+  .run-bob {
+    animation: bob 380ms ease-in-out infinite alternate;
   }
 
   /* ---------- Theme toggle: moon card flip (spec §7.11) ---------- */
@@ -185,8 +415,127 @@
   }
 }
 
+/*
+ * Margin decorations only exist where there is room for them (spec §8, §10).
+ * Unlayered, so it wins over Tailwind's display utilities.
+ */
+@media (max-width: 1399.98px) {
+  .deco {
+    display: none;
+  }
+}
+@media (min-width: 1400px) {
+  .deco-flex {
+    display: flex;
+  }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes dpW {
+  0%, 47% { width: 46px; }
+  51%, 84% { width: 150px; }
+  88%, 100% { width: 46px; }
+}
+@keyframes dpInk {
+  0% { stroke-dashoffset: 100; }
+  12%, 94% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -100; }
+}
+@keyframes dpSvg {
+  0%, 45% { opacity: 1; }
+  46%, 88% { opacity: 0; }
+  89%, 100% { opacity: 1; }
+}
+@keyframes dpBox {
+  0%, 45% { opacity: 0; }
+  46%, 88% { opacity: 1; }
+  89%, 100% { opacity: 0; }
+}
+@keyframes dpHl {
+  0%, 18% { clip-path: inset(0 100% 0 0); }
+  28%, 36% { clip-path: inset(0 0 0 0); }
+  44%, 100% { clip-path: inset(0 0 0 100%); }
+}
+@keyframes dpIdle {
+  0%, 11% { opacity: 0; }
+  15% { opacity: 1; color: var(--ink); }
+  20%, 38% { opacity: 1; color: #111; }
+  44% { opacity: 1; color: var(--ink); }
+  47%, 88% { opacity: 0; }
+  91%, 96% { opacity: 1; color: var(--ink); }
+  100% { opacity: 0; }
+}
+@keyframes dpBuild {
+  0%, 49% { opacity: 0; }
+  51%, 66% { opacity: 1; }
+  68%, 100% { opacity: 0; }
+}
+@keyframes dpDone {
+  0%, 68% { opacity: 0; }
+  70%, 85% { opacity: 1; }
+  87%, 100% { opacity: 0; }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+@keyframes burst {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.3) rotate(0); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--r)); }
+}
+@keyframes slap {
+  0% { opacity: 0; transform: rotate(calc(var(--rot) - 25deg)) scale(1.9); }
+  60% { opacity: 1; transform: rotate(var(--rot)) scale(0.9); }
+  100% { transform: rotate(var(--rot)) scale(1); }
+}
+@keyframes run {
+  0% { left: -70px; }
+  100% { left: calc(100% + 20px); }
+}
+@keyframes bob {
+  to { transform: translateY(-5px); }
+}
+
+/* ---------- Reduced motion (spec §7, §11) ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .moon {
+  .moon,
+  .proof-card,
+  .lg-pop,
+  .pile-item,
+  .emo {
     transition: none;
+  }
+
+  .dp,
+  .dp::after,
+  .dp-hl,
+  .dp-ink,
+  .dp-svg,
+  .dp-idle,
+  .dp-build,
+  .dp-done,
+  .dp-cursor,
+  .code-cursor,
+  .run,
+  .run-bob {
+    animation: none;
+  }
+
+  /* DP logo: static "DP" in a drawn square */
+  .dp::after {
+    opacity: 0;
+  }
+  .dp-hl {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .slap {
+    animation: none;
+    transform: rotate(var(--rot));
+  }
+
+  /* The runner stands still */
+  .run {
+    left: 20%;
   }
 }

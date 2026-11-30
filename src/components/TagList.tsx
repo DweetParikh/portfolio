@@ -15,7 +15,9 @@ export function TagList({
       {tags.map((tag) => (
         <li key={tag} className="flex">
           {tag in techLogos ? (
-            <TechWord className={chip}>{tag}</TechWord>
+            <TechWord logos={[tag]} className={chip}>
+              {tag}
+            </TechWord>
           ) : (
             <span className={chip}>{tag}</span>
           )}

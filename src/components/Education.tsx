@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { EmojiStickers } from "./EmojiSticker";
 import { Entry } from "./Entry";
 
 function GraduationCap() {
@@ -43,6 +44,7 @@ export function Education() {
         location={location}
         meta={`${school} │ ${dates}`}
       />
+      <EmojiStickers section="education" />
     </section>
   );
 }

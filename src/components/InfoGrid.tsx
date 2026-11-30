@@ -12,7 +12,7 @@ function Row({ glyph, children }: { glyph: string; children: React.ReactNode }) 
       >
         {glyph}
       </span>
-      <div className="min-w-0">{children}</div>
+      <div className="relative min-w-0">{children}</div>
     </div>
   );
 }
@@ -34,7 +34,10 @@ export function InfoGrid() {
                     ·
                   </span>
                 )}
-                <TechWord className="border-b-[1.5px] border-dashed border-tag">
+                <TechWord
+                  logos={skill.logos}
+                  className="border-b-[1.5px] border-dashed border-tag"
+                >
                   {skill.word}
                 </TechWord>
               </Fragment>

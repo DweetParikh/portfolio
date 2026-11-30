@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { site } from "@/content/site";
+import { EmojiStickers } from "./EmojiSticker";
 import { CodeBanner } from "./CodeBanner";
 import { WinnerSticker } from "./WinnerSticker";
 
@@ -19,6 +20,7 @@ export function Hero() {
           height={photo.size}
           sizes="140px"
           preload
+          fetchPriority="high"
           className="size-28 shrink-0 rounded-full border-2 border-ink object-cover object-[center_30%] min-[760px]:size-[140px]"
         />
         <div>
@@ -28,6 +30,7 @@ export function Hero() {
           <p className="font-mono text-[15px] text-muted">{subtitle}</p>
         </div>
       </div>
+      <EmojiStickers section="hero" />
     </header>
   );
 }

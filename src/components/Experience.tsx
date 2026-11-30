@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { site } from "@/content/site";
+import { EmojiStickers } from "./EmojiSticker";
 import { Entry } from "./Entry";
 import { TagList } from "./TagList";
 
@@ -52,6 +53,8 @@ export function Experience() {
           <TagList tags={entry.tags} className="mt-1 ml-[18px]" />
         </Entry>
       ))}
+
+      <EmojiStickers section="experience" />
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { EmojiStickers } from "./EmojiSticker";
 import { RunnerTrack } from "./RunnerTrack";
 
 export function Footer() {
@@ -37,6 +38,7 @@ export function Footer() {
         <wbr />@{domain}
       </a>
       <RunnerTrack />
+      <EmojiStickers section="footer" />
     </footer>
   );
 }
