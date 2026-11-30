@@ -361,7 +361,14 @@ const siteUrl =
 
 export type Project = {
   name: string;
-  logo: { src: string; variant: "icon" | "onBlack"; width: number; height: number } | null;
+  logo: {
+    src: string;
+    variant: "icon" | "onBlack";
+    width: number;
+    height: number;
+    /** Leave out to treat the logo as decorative. */
+    alt?: string;
+  } | null;
   badge: { text: string; color: "orange" | "mint" } | null;
   description: string;
   tags: string[];
@@ -396,7 +403,13 @@ const projectList: Project[] = [
   },
   {
     name: "BundleFi",
-    logo: null,
+    logo: {
+      src: "/logos/bundlefi.png",
+      variant: "icon",
+      width: 1024,
+      height: 1024,
+      alt: "BundleFi logo",
+    },
     badge: null,
     description:
       "On-chain mutual funds: baskets of tokenized stocks, share tokens at NAV, in-kind redemption and a keeper bot for prices and rebalancing.",
@@ -504,7 +517,7 @@ export const site = {
     edited: "last edited: just now",
     heading: "Gm, I'm Dweet",
     first:
-      "I'm a Solana developer who speaks fluent Rust, Anchor and TypeScript, and mostly polite English to the borrow checker. I spent fifteen months at 100xDevs building DEXs and crypto payment gateways, then seven weeks at Solana School discovering that every problem is a PDA if you squint hard enough.",
+      "I'm a Solana developer who speaks fluent Rust, Anchor and TypeScript, and mostly polite English to the borrow checker. I spent fifteen  at 100xDevs building DEXs and crypto payment gateways, then seven weeks at Solana School discovering that every problem is a PDA if you squint hard enough.",
     second: {
       before: "I came out ",
       highlight: "Top 5",
@@ -512,7 +525,7 @@ export const site = {
         " with Fundra, a crowdfunding app that locks your money in escrow until the backers vote — trust issues, but make it on-chain. It got a live demo on the Solana Developers X account, which I'm choosing to count as being on TV.",
     },
     third:
-      "Now I'm looking for a role writing programs, not tutorials — remote or on-site, as long as there's a terminal. Will debug for chai; will write tests for better chai.",
+      "Now I'm looking for a role writing programs, not tutorials , as long as there's a terminal. Will debug for chai; will write tests for better chai.",
   },
 
   projects: {

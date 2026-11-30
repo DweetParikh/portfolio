@@ -32,7 +32,7 @@ function LogoTile({ logo }: { logo: NonNullable<Project["logo"]> }) {
   return (
     <Image
       src={logo.src}
-      alt=""
+      alt={logo.alt ?? ""}
       width={logo.width}
       height={logo.height}
       sizes="64px"
