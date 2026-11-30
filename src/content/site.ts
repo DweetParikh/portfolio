@@ -409,7 +409,7 @@ const projectList: Project[] = [
 
 export const site = {
   meta: {
-    title: "Dweet Parikh — Solana Program Engineer",
+    title: "Dweet Parikh",
     description:
       "Solana developer writing Rust, Anchor and TypeScript. Top 5 and Demo Day winner at Solana Fall School 2026 with Fundra.",
     url: siteUrl,
