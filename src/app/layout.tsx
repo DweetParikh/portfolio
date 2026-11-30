@@ -3,6 +3,7 @@ import { Caveat, Geist, Geist_Mono, Gochi_Hand } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { site } from "@/content/site";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next"
 
 const sans = Geist({
   subsets: ["latin"],
